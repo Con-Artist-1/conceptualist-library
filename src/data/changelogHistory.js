@@ -1,5 +1,16 @@
 export const CHANGELOG_HISTORY = [
   {
+    version: 'v8.4.2',
+    date: '2026-11-29T06:30:00+06:00',
+    title: 'Archive-Wide Lossless Watermark Removal, Mislabel Remediation & Ingestion Gate',
+    summary: 'Cleaned third-party aggregator watermarks and clickable redirect links from 23,741 past papers (saving 1.11 GB while keeping 100% of >= 5 MB PDFs linearized), fixed 430 mislabelled, variant-swapped, or corrupt files, and added an automated post-scrape audit gate.',
+    changes: [
+      'Lossless 5-Stage Watermark Removal (23,741 Past Papers): Stripped third-party headers, footers, clickable redirect annotations, and watermark layers across Edexcel and Cambridge PDFs with >= 98.5% exam-text retention verification and zero corrupt outputs.',
+      'Mislabelled & Corrupt Paper Remediation (430 Files): Fixed swapped QP/MS/ER doc types, misfiled years/sessions/units, UK GCE leaks, 146 redundant Cambridge variant clones, and removed 1 zero-page corrupt ER PDF.',
+      'Automated Post-Scrape Gate (audit-batch.py): Wired dual-SHA deduplication and automatic watermark/mislabel checks into sync-sources.js before re-indexing and Hugging Face sync.'
+    ]
+  },
+  {
     version: 'v8.4.1',
     date: '2026-11-27T04:30:00+06:00',
     title: 'Second-Pass SEO Polish, Subject-Preserving Cambridge Titles & Hydrated WRS Parity',

@@ -43,6 +43,8 @@ const LIBRARY_ROOT = path.resolve(APP_DIR, '..');
 const PAST_PAPERS = path.join(LIBRARY_ROOT, 'Past Papers');
 const DATA_DIR = path.join(APP_DIR, '.data');
 const SHA_CACHE_PATH = path.join(DATA_DIR, 'library_sha_cache.json');
+const CLEANED_LEDGER_PATH = path.join(DATA_DIR, 'cleaned_sha_ledger.json');
+const PENDING_AUDIT_PATH = path.join(DATA_DIR, 'pending_audit.json');
 const INDEX_PATH = path.join(APP_DIR, 'public', 'index.json');
 const CAMBRIDGE_INDEX_PATH = path.join(APP_DIR, 'public', 'index-cambridge.json');
 
@@ -88,6 +90,7 @@ function parseArgs(argv) {
     dumpJson: '',
     fromJson: '',
     skipPack: false,
+    skipAudit: false,
     skipIndex: false,
     limit: Infinity
   };
@@ -96,6 +99,7 @@ function parseArgs(argv) {
     else if (arg === '--dry-run') opts.apply = false;
     else if (arg === '--verbose') opts.verbose = true;
     else if (arg === '--skip-pack') opts.skipPack = true;
+    else if (arg === '--skip-audit') opts.skipAudit = true;
     else if (arg === '--skip-index') opts.skipIndex = true;
     else if (arg.startsWith('--board=')) opts.board = arg.slice(8).trim().toLowerCase() || 'edexcel';
     else if (arg.startsWith('--sources=')) opts.sources = arg.slice(10).split(',').map(s => s.trim().toLowerCase()).filter(Boolean);
@@ -194,9 +198,29 @@ function loadShaRegistry() {
     shaToPaths.get(sha).push(fp);
   }
 
+  // Dual-SHA dedup: also map original pre-clean SHA-256s to their cleaned files on disk
+  let ledgerAliases = 0;
+  if (fs.existsSync(CLEANED_LEDGER_PATH)) {
+    try {
+      const ledger = JSON.parse(fs.readFileSync(CLEANED_LEDGER_PATH, 'utf8')).entries || {};
+      for (const [relSlash, info] of Object.entries(ledger)) {
+        if (info?.shaRaw) {
+          const absFp = path.join(PAST_PAPERS, ...relSlash.split('/'));
+          if (fs.existsSync(absFp)) {
+            if (!shaToPaths.has(info.shaRaw)) shaToPaths.set(info.shaRaw, []);
+            shaToPaths.get(info.shaRaw).push(absFp);
+            ledgerAliases++;
+          }
+        }
+      }
+    } catch (err) {
+      console.warn('[SHA] Cleaned ledger read skipped:', err?.message || err);
+    }
+  }
+
   fs.mkdirSync(DATA_DIR, { recursive: true });
   fs.writeFileSync(SHA_CACHE_PATH, JSON.stringify({ updatedAt: new Date().toISOString(), files: nextCache }));
-  console.log(`[SHA] Ready across ${files.length} files (${hashed} newly hashed, ${shaToPaths.size} unique hashes).`);
+  console.log(`[SHA] Ready across ${files.length} files (${hashed} newly hashed, ${shaToPaths.size} unique hashes, ${ledgerAliases} cleaned-SHA aliases).`);
   return { shaToPaths, nextCache };
 }
 
@@ -2215,9 +2239,18 @@ async function run() {
     } catch { /* ignore transient status write error */ }
   };
 
+  const pendingAuditSet = new Set();
+  if (fs.existsSync(PENDING_AUDIT_PATH)) {
+    try {
+      const prevPending = JSON.parse(fs.readFileSync(PENDING_AUDIT_PATH, 'utf8')).paths || [];
+      for (const p of prevPending) pendingAuditSet.add(p);
+    } catch { /* ignore */ }
+  }
+
   const flushShaCache = () => {
     try {
       fs.writeFileSync(SHA_CACHE_PATH, JSON.stringify({ updatedAt: new Date().toISOString(), files: nextCache }));
+      fs.writeFileSync(PENDING_AUDIT_PATH, JSON.stringify({ updatedAt: new Date().toISOString(), paths: [...pendingAuditSet] }, null, 2));
     } catch { /* ignore */ }
   };
 
@@ -2251,6 +2284,7 @@ async function run() {
         fs.mkdirSync(path.dirname(item.absDest), { recursive: true });
         fs.copyFileSync(existingList[0], item.absDest);
         existingList.push(item.absDest);
+        pendingAuditSet.add(item.absDest);
         copiedShared++;
         return { ok: true, kind: 'copied' };
       }
@@ -2270,6 +2304,7 @@ async function run() {
     const relFromPapers = path.relative(PAST_PAPERS, item.absDest).replace(/\\/g, '/');
     nextCache[relFromPapers] = { size: st.size, mtimeMs: st.mtimeMs, sha };
     shaToPaths.set(sha, [item.absDest]);
+    pendingAuditSet.add(item.absDest);
     saved++;
     recentSaved.push(item.relDest);
     if (recentSaved.length > 20) recentSaved.shift();
@@ -2395,6 +2430,26 @@ async function run() {
   flushShaCache();
   const reasonStr = Object.keys(failReasons).length ? ` | reasons=${JSON.stringify(failReasons)}` : '';
   console.log(`\n=== SYNC RESULT === saved=${saved}, alreadyOnDisk=${alreadyOnDisk}, copiedSharedDA=${copiedShared}, skippedDup=${skippedDup}, failed=${failed}${reasonStr}`);
+  if (!opts.skipAudit && pendingAuditSet.size > 0) {
+    writeStatusSnapshot('auditing');
+    console.log(`Running audit-batch.py on ${pendingAuditSet.size} newly synced files...`);
+    try {
+      execFileSync(
+        'uv',
+        [
+          'run', '--python', '3.12',
+          '--with', 'pymupdf', '--with', 'pikepdf',
+          '--with', 'rapidocr-onnxruntime', '--with', 'pillow', '--with', 'numpy',
+          'python', path.join(__dirname, 'audit-batch.py'),
+          '--pending-json', PENDING_AUDIT_PATH,
+          '--apply-clean'
+        ],
+        { stdio: 'inherit' }
+      );
+    } catch (err) {
+      console.warn('[audit-batch] Pre-index gate warning:', err?.message || err);
+    }
+  }
   if (!opts.skipIndex && (saved > 0 || copiedShared > 0)) {
     writeStatusSnapshot('indexing');
     console.log('Running generate-index.js...');

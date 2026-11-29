@@ -456,8 +456,8 @@ export const MATH_CODE_PRIORITY = [
 ];
 
 export const ARCHIVE_FALLBACK_COUNTS = {
-  totalFiles: 78820,
-  uniqueFiles: 74958,
+  totalFiles: 78545,
+  uniqueFiles: 74675,
   totalBooks: 154,
   ialBooks: 60,
   igcseBooks: 13,
@@ -472,10 +472,10 @@ export const ARCHIVE_FALLBACK_COUNTS = {
   audioCount: 591,
   edexcelAudioCount: 273,
   cambridgeAudioCount: 318,
-  edexcelUnique: 16083,
-  edexcelTotal: 19944,
-  cambridgeUnique: 58875,
-  cambridgeTotal: 58876
+  edexcelUnique: 15963,
+  edexcelTotal: 19833,
+  cambridgeUnique: 58712,
+  cambridgeTotal: 58712
 };
 
 export const THIN_UNIT_MIN_FILES = 3;

@@ -1,6 +1,6 @@
 # Conceptualist Systems — International Exam Past Papers & Textbooks Library
 
-An independent, strictly international student study archive and high-speed web reader for searching, browsing, and studying **Pearson Edexcel International** (`IAL` & `IGCSE`) and **Cambridge International (CAIE)** (`AS & A Level`, `IGCSE`, and `O Level`) past papers, mark schemes, examiner reports, grade thresholds, inserts, textbooks (`154` total: `73` Edexcel + `81` Cambridge), worked solution banks, IT/CS data files, and language listening audio. The curated repository spans **78,820 archived files** (**74,958 deduplicated unique records**) across **169 international subjects** — **19 Edexcel IAL** + **43 Edexcel IGCSE** (`19,944` files / `16,083` unique, Jan 2003 – Jun 2026) and **31 Cambridge AS & A Level** + **45 Cambridge IGCSE** + **31 Cambridge O Level** (`58,876` files / `58,875` unique across all `107/107` international syllabuses, 2002 – May/June 2026) — live at `https://www.conceptualist.uk`.
+An independent, strictly international student study archive and high-speed web reader for searching, browsing, and studying **Pearson Edexcel International** (`IAL` & `IGCSE`) and **Cambridge International (CAIE)** (`AS & A Level`, `IGCSE`, and `O Level`) past papers, mark schemes, examiner reports, grade thresholds, inserts, textbooks (`154` total: `73` Edexcel + `81` Cambridge), worked solution banks, IT/CS data files, and language listening audio. The curated repository spans **78,545 archived files** (**74,675 deduplicated unique records**) across **169 international subjects** — **19 Edexcel IAL** + **43 Edexcel IGCSE** (`19,833` files / `15,963` unique, Jan 2003 – Jun 2026) and **31 Cambridge AS & A Level** + **45 Cambridge IGCSE** + **31 Cambridge O Level** (`58,712` files / `58,712` unique across all `107/107` international syllabuses, 2002 – May/June 2026) — live at `https://www.conceptualist.uk`.
 
 > **Independent Study Archive:** Conceptualist Systems is an independent student study index and reader and is **not affiliated with, endorsed by, or sponsored by Pearson plc, Edexcel, or Cambridge University Press & Assessment (CAIE)**.
 
@@ -81,9 +81,17 @@ Preview the compiled production bundle locally:
 npm run preview
 ```
 
+### Auditing & De-Watermarking New Scrape Dumps
+
+`scripts/sync-sources.js --apply` automatically runs `scripts/audit-batch.py` on newly downloaded PDFs. Whenever you drop or scrape a new source folder manually, run the audit gate immediately **before** `npm run index` or `sync-hf.js` to strip third-party watermarks/redirect links and quarantine mislabelled or corrupt files:
+
+```powershell
+uv run --python 3.12 --with pymupdf --with pikepdf --with rapidocr-onnxruntime --with pillow python "scripts/audit-batch.py" --dir "<path-to-new-dump>" --apply-clean
+```
+
 ### Rebuilding the Index & Pre-Indexing New Audio
 
-After adding or organizing library documents in `Past Papers/` (`IAL`, `IGCSE`, `Cambridge`), `IAL Books/`, `IGCSE Books/`, or `Cambridge Books/`, regenerate `public/meta.json`, partitioned `public/index*.json`, `public/allowlist.json`, root `live_index*.json`, and run SEO pre-renders:
+After auditing and organizing library documents in `Past Papers/` (`IAL`, `IGCSE`, `Cambridge`), `IAL Books/`, `IGCSE Books/`, or `Cambridge Books/`, regenerate `public/meta.json`, partitioned `public/index*.json`, `public/allowlist.json`, root `live_index*.json`, and run SEO pre-renders:
 
 ```bash
 npm run index
@@ -107,7 +115,7 @@ npm run indexnow
 
 - `api/`: Vercel serverless endpoints (`views.js` for paper popularity counters; `_subtitles.js` for shared audio subtitle caching; `telemetry.js` for anonymized session metrics; `_shared.js` for MongoDB pooling, `allowlist.json` validation & distributed rate limits).
 - `public/`: Static assets, self-hosted WOFF2 fonts (`fonts/`), locally bundled PDF.js + 168 CMaps (`pdfjs/`), generated multi-board catalog files (`meta.json`, `index.json`, `index-edexcel.json`, `index-cambridge.json`, `index-cie-*.json`, `allowlist.json`), sharded pre-indexed subtitles (`subtitles/manifest.json` + 9 subject shards), Open Graph card (`og-card.png`), IndexNow verification `<INDEXNOW_KEY>.txt`, `llms.txt`, `robots.txt`, and `sitemap.xml`.
-- `scripts/`: Strictly the 9 core automation utilities (`generate-index.js`, `index-audio-subtitles.js`, `build.js`, `prerender-seo.js`, `push-github.js`, `deploy-vercel.js`, `sync-hf.js`, `sync-sources.js`, `upload-live-index-hf.js`).
+- `scripts/`: Strictly the 11 core automation utilities (`generate-index.js`, `index-audio-subtitles.js`, `build.js`, `prerender-seo.js`, `push-github.js`, `deploy-vercel.js`, `sync-hf.js`, `sync-sources.js`, `upload-live-index-hf.js`, `audit-batch.py`, `clean-watermarks.py`).
 - `src/`: Modular application source:
   - Root modules: `main.jsx`, `App.jsx`, `PdfViewerPane.jsx`, `searchEngine.js`, `seoRoutes.js`, `unitParser.js`, `bookCatalog.js`, `audioSubtitles.js`, `zipUtils.js`, `zipAudioExtractor.js`, `zipPdfExtractor.js`, `telemetry.js`, `index.css`.
   - `src/parsers/`: Board-isolated filename/path parsers (`edexcelParser.js`, `cambridgeParser.js`).

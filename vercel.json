@@ -3866,6 +3866,11 @@
       "permanent": true
     },
     {
+      "source": "/cambridge/igcse/travel-and-tourism-0471/p3",
+      "destination": "/cambridge/igcse/travel-and-tourism-0471",
+      "permanent": true
+    },
+    {
       "source": "/cambridge/igcse/travel-and-tourism-0471/paper-1",
       "destination": "/cambridge/igcse/travel-and-tourism-0471/paper-1-key-terms-and-concepts",
       "permanent": true
@@ -3873,6 +3878,11 @@
     {
       "source": "/cambridge/igcse/travel-and-tourism-0471/paper-2",
       "destination": "/cambridge/igcse/travel-and-tourism-0471/paper-2-managing-and-marketing-destinations",
+      "permanent": true
+    },
+    {
+      "source": "/cambridge/igcse/travel-and-tourism-0471/paper-3",
+      "destination": "/cambridge/igcse/travel-and-tourism-0471",
       "permanent": true
     },
     {
@@ -6571,11 +6581,6 @@
       "permanent": true
     },
     {
-      "source": "/igcse/english-language-b/p2",
-      "destination": "/igcse/english-language-b",
-      "permanent": true
-    },
-    {
       "source": "/igcse/english-literature/p1",
       "destination": "/igcse/english-literature/paper-1-p1",
       "permanent": true
@@ -6728,6 +6733,11 @@
     {
       "source": "/igcse/mathematics-a/p2",
       "destination": "/igcse/mathematics-a/paper-2-p2",
+      "permanent": true
+    },
+    {
+      "source": "/igcse/mathematics-a/p3",
+      "destination": "/igcse/mathematics-a",
       "permanent": true
     },
     {
