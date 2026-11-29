@@ -48,7 +48,7 @@ export function Footer({ onNavigateQuickFilter, onOpenTab }) {
             <span className="footer-sep" aria-hidden="true">•</span>
           </React.Fragment>
         ))}
-        <a href="mailto:diavlon.pxa@gmail.com" className="footer-link">
+        <a href="mailto:support@conceptualist.uk" className="footer-link">
           Contact Us
         </a>
       </div>

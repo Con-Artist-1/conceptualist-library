@@ -156,7 +156,7 @@ All deployment and sync credentials (`VERCEL_TOKEN`, `HF_TOKEN`, `GITHUB_TOKEN`,
 ## 7. Team & Credits
 
 Core Conceptualist Systems contributors listed on `/about`:
-- **Nafiz.R** — Founder & Lead Architect
+- **Nafiz.R** — Co-Founder & Lead Architect
 - **Nazmul.K** — Co-Founder & Systems Lead
 - **Jemison Flaren** — Systems Architect
 - **Gemin Arghen** — Infrastructure Engineer

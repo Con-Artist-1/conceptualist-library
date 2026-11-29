@@ -104,7 +104,7 @@ Keep `search-app/scripts/` strictly limited to these **11 core utilities** (do n
 ## 4. Team Roster (`src/components/AboutPage.jsx` — About Page)
 
 Keep documentation and UI references aligned with all 6 core team members:
-- **Nafiz.R** — Founder & Lead Architect
+- **Nafiz.R** — Co-Founder & Lead Architect
 - **Nazmul.K** — Co-Founder & Systems Lead
 - **Jemison Flaren** — Systems Architect
 - **Gemin Arghen** — Infrastructure Engineer

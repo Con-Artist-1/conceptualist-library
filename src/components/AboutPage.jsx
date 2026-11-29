@@ -13,7 +13,7 @@ const AboutPage = ({ meta = null, onGoHome }) => {
       void navigator.clipboard.writeText(CITATION_HTML_SNIPPET).then(() => {
         setCopiedSnippet(true);
         setTimeout(() => setCopiedSnippet(false), 2000);
-      }).catch(() => {});
+      }).catch(() => { });
     }
   };
 
@@ -35,7 +35,7 @@ const AboutPage = ({ meta = null, onGoHome }) => {
           <div className="team-grid">
             <div className="team-card">
               <div className="team-name">Nafiz.R</div>
-              <div className="team-role">Founder &amp; Lead Architect</div>
+              <div className="team-role">Co-Founder &amp; Lead Architect</div>
             </div>
             <div className="team-card">
               <div className="team-name">Nazmul.K</div>
@@ -95,7 +95,7 @@ const AboutPage = ({ meta = null, onGoHome }) => {
           </p>
           <div className="contact-box">
             <strong>Direct Email:</strong>{' '}
-            <a href="mailto:diavlon.pxa@gmail.com">diavlon.pxa@gmail.com</a>
+            <a href="mailto:support@conceptualist.uk">support@conceptualist.uk</a>
           </div>
         </div>
 
@@ -106,7 +106,7 @@ const AboutPage = ({ meta = null, onGoHome }) => {
             onClick={onGoHome}
             style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}
           >
-            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="15 18 9 12 15 6" /></svg>
             <span>Return to Library Repository</span>
           </button>
         </div>

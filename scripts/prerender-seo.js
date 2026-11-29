@@ -640,7 +640,7 @@ function buildStaticSemanticBody(route, seo, meta, indexLookup) {
     itemEntries.push(
       '<li><strong>Archive Scope:</strong> Independent international exam repository covering Pearson Edexcel (IAL &amp; IGCSE) and Cambridge International (AS &amp; A Level, IGCSE &amp; O Level).</li>',
       '<li><strong>In-Browser Study Tools:</strong> Side-by-side Question Paper and Mark Scheme Split View, QP + Insert reading, Grade Thresholds (GT), Resizable Two-Page Book Spread reader, chapter-by-chapter ZIP Worked Solution Bank viewer, and Listening Audio player with synced closed captions (CC).</li>',
-      '<li><strong>Core Team:</strong> Nafiz.R (Founder &amp; Lead Architect), Nazmul.K (Co-Founder &amp; Systems Lead), Jemison Flaren (Systems Architect), Gemin Arghen (Infrastructure Engineer), Claudis Oppen (Research &amp; Intelligence Lead), Gemin Faure Hidrojen (Intern, Optimizer).</li>',
+      '<li><strong>Core Team:</strong> Nafiz.R (Co-Founder &amp; Lead Architect), Nazmul.K (Co-Founder &amp; Systems Lead), Jemison Flaren (Systems Architect), Gemin Arghen (Infrastructure Engineer), Claudis Oppen (Research &amp; Intelligence Lead), Gemin Faure Hidrojen (Intern, Optimizer).</li>',
       '<li><strong>Educational Notice:</strong> Independent student study archive; not affiliated with or endorsed by Pearson plc/Edexcel or Cambridge University Press &amp; Assessment (CAIE).</li>'
     );
     links.push(
