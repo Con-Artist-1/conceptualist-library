@@ -94,7 +94,6 @@ const AboutPage = ({ meta = null, onGoHome }) => {
             For resource submissions, feedback, or general inquiries, please contact us directly:
           </p>
           <div className="contact-box">
-            <strong>Direct Email:</strong>{' '}
             <a href="mailto:support@conceptualist.uk">support@conceptualist.uk</a>
           </div>
         </div>
