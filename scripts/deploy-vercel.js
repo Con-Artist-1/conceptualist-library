@@ -54,7 +54,8 @@ const EXCLUDE = new Set([
   'pi-deploy',
   'pi-deploy.zip',
   '.DS_Store',
-  'Thumbs.db'
+  'Thumbs.db',
+  '__pycache__'
 ]);
 
 function isExcludedName(name) {
